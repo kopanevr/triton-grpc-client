@@ -12,10 +12,15 @@ set_target_properties(Triton::grpcclient PROPERTIES
     INTERFACE_INCLUDE_DIRECTORIES "${TRITON_CLIENT_DIR}/include"
 )
 
-add_executable(triton_client
+add_executable(inference-gateway
+    src/processor.cpp
     src/main.cpp
 )
 
-target_link_libraries(triton_client PRIVATE
+target_include_directories(inference-gateway PRIVATE
+    src/_
+)
+
+target_link_libraries(inference-gateway PRIVATE
     Triton::grpcclient
 )
